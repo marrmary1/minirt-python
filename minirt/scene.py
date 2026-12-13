@@ -3,6 +3,8 @@
 from dataclasses import dataclass, field
 
 from minirt.geometry.base import Rays, Scalars, Vec3
+from minirt.geometry.cylinder import get_normal_cylinder, intersect_cylinder
+from minirt.geometry.plane import get_normal_plane, intersect_plane
 from minirt.geometry.sphere import get_normal_sphere, intersect_sphere
 
 __all__ = [
@@ -22,8 +24,6 @@ __all__ = [
 
 @dataclass
 class Camera:
-    """Камера сцены."""
-
     position: Vec3
     direction: Vec3  # единичный вектор
     fov: float  # угол обзора в градусах
@@ -48,8 +48,6 @@ class PointLight:
 
 @dataclass
 class Sphere:
-    """Сфера."""
-
     center: Vec3
     radius: float
     color: Vec3
@@ -70,10 +68,10 @@ class Plane:
     color: Vec3
 
     def intersect(self, origins: Rays, directions: Rays) -> Scalars:
-        raise NotImplementedError("Plane.intersect будет реализовано на этапе 5")
+        return intersect_plane(self.point, self.normal, origins, directions)
 
     def get_normal(self, points: Rays) -> Rays:
-        raise NotImplementedError("Plane.get_normal будет реализовано на этапе 5")
+        return get_normal_plane(self.normal, points)
 
 
 @dataclass
@@ -87,10 +85,14 @@ class Cylinder:
     color: Vec3
 
     def intersect(self, origins: Rays, directions: Rays) -> Scalars:
-        raise NotImplementedError("Cylinder.intersect будет реализовано на этапе 5")
+        return intersect_cylinder(
+            self.center, self.axis, self.radius, self.height, origins, directions
+        )
 
     def get_normal(self, points: Rays) -> Rays:
-        raise NotImplementedError("Cylinder.get_normal будет реализовано на этапе 5")
+        return get_normal_cylinder(
+            self.center, self.axis, self.radius, self.height, points
+        )
 
 
 Object3D = Sphere | Plane | Cylinder

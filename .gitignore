@@ -5,3 +5,9 @@ __pycache__/
 .ruff_cache/
 .idea/
 *.py[cod]
+
+# Сгенерированные изображения (оставляем только скриншот для README)
+*.png
+*.jpg
+*.jpeg
+!docs/screenshot.png

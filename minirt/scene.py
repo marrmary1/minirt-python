@@ -2,10 +2,22 @@
 
 from dataclasses import dataclass, field
 
-import numpy as np
-from numpy.typing import NDArray
+from minirt.geometry.base import Rays, Scalars, Vec3
+from minirt.geometry.sphere import get_normal_sphere, intersect_sphere
 
-Vec3 = NDArray[np.float64]
+__all__ = [
+    "Vec3",
+    "Rays",
+    "Scalars",
+    "Camera",
+    "AmbientLight",
+    "PointLight",
+    "Sphere",
+    "Plane",
+    "Cylinder",
+    "Object3D",
+    "Scene",
+]
 
 
 @dataclass
@@ -42,6 +54,12 @@ class Sphere:
     radius: float
     color: Vec3
 
+    def intersect(self, origins: Rays, directions: Rays) -> Scalars:
+        return intersect_sphere(self.center, self.radius, origins, directions)
+
+    def get_normal(self, points: Rays) -> Rays:
+        return get_normal_sphere(self.center, self.radius, points)
+
 
 @dataclass
 class Plane:
@@ -50,6 +68,12 @@ class Plane:
     point: Vec3
     normal: Vec3  # единичный вектор
     color: Vec3
+
+    def intersect(self, origins: Rays, directions: Rays) -> Scalars:
+        raise NotImplementedError("Plane.intersect будет реализовано на этапе 5")
+
+    def get_normal(self, points: Rays) -> Rays:
+        raise NotImplementedError("Plane.get_normal будет реализовано на этапе 5")
 
 
 @dataclass
@@ -61,6 +85,12 @@ class Cylinder:
     radius: float
     height: float
     color: Vec3
+
+    def intersect(self, origins: Rays, directions: Rays) -> Scalars:
+        raise NotImplementedError("Cylinder.intersect будет реализовано на этапе 5")
+
+    def get_normal(self, points: Rays) -> Rays:
+        raise NotImplementedError("Cylinder.get_normal будет реализовано на этапе 5")
 
 
 Object3D = Sphere | Plane | Cylinder
